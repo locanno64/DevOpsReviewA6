@@ -120,6 +120,14 @@ body {
     margin-top: 10px;
 }
 
+.picResSolo {
+    width: 70%;
+    max-width: 700px;
+    height: auto;
+    display: block;
+    margin: 10px auto 0 auto;
+}
+
 .bulletBox {
     grid-column: 1 / -1;
     padding: 20px;
