@@ -3,6 +3,14 @@ var builder = WebApplication.CreateBuilder(args);
 // Add services to the container.
 builder.Services.AddRazorPages();
 
+
+
+builder.Services.AddHttpClient();
+
+builder.Services.AddSingleton<SplunkHecQueue>();
+
+builder.Services.AddHostedService(provider => provider.GetRequiredService<SplunkHecQueue>());
+
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
@@ -20,6 +28,9 @@ app.UseRouting();
 app.UseAuthorization();
 
 app.MapStaticAssets();
+
+app.UseMiddleware<SplunkRequestLoggingMiddleware>();
+
 app.MapRazorPages()
    .WithStaticAssets();
 
