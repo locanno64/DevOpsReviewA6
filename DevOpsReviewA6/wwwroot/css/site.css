@@ -55,7 +55,6 @@ body {
     font-style: italic;
 }
 
-
 .pageSize {
     max-width: 1200px;
     margin: 0 auto;
@@ -143,16 +142,17 @@ body {
     font-weight: bold;
 }
 
+/* Links in paragraph text */
+.cParaLink {
+    color: lightskyblue;
+}
+
 .map {
     width: 50%;
     height: auto;
     display: block;
     margin: 0 auto;
 }
-
-
-/* Market Operations page styling */
-
 
 
 @media (max-width: 768px) {
