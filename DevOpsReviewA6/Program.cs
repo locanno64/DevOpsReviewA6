@@ -4,7 +4,25 @@ var builder = WebApplication.CreateBuilder(args);
 // Add services to the container.
 builder.Services.AddRazorPages();
 
-builder.Services.AddHttpClient();
+builder.Services.AddHttpClient("SplunkHec")
+    .ConfigurePrimaryHttpMessageHandler(() =>
+    {
+        var allowInvalidCert =
+            builder.Configuration["SPLUNK_HEC_ALLOW_INVALID_CERT"];
+
+        var handler = new HttpClientHandler();
+
+        if (string.Equals(
+            allowInvalidCert,
+            "true",
+            StringComparison.OrdinalIgnoreCase))
+        {
+            handler.ServerCertificateCustomValidationCallback =
+                HttpClientHandler.DangerousAcceptAnyServerCertificateValidator;
+        }
+
+        return handler;
+    });
 
 builder.Services.AddSingleton<SplunkHecQueue>();
 

@@ -76,7 +76,7 @@ public class SplunkHecQueue : BackgroundService
     protected override async Task ExecuteAsync(
         CancellationToken stoppingToken)
     {
-        var client = _httpFactory.CreateClient();
+        var client = _httpFactory.CreateClient("SplunkHec");
         client.Timeout = TimeSpan.FromSeconds(10);
 
         await foreach (var item in
