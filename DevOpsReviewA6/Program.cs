@@ -1,15 +1,15 @@
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddRazorPages();
 
-
-
 builder.Services.AddHttpClient();
 
 builder.Services.AddSingleton<SplunkHecQueue>();
 
-builder.Services.AddHostedService(provider => provider.GetRequiredService<SplunkHecQueue>());
+builder.Services.AddHostedService(provider =>
+    provider.GetRequiredService<SplunkHecQueue>());
 
 var app = builder.Build();
 
@@ -17,7 +17,6 @@ var app = builder.Build();
 if (!app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/Error");
-    // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
     app.UseHsts();
 }
 
@@ -25,11 +24,12 @@ app.UseHttpsRedirection();
 
 app.UseRouting();
 
+// Log website requests to Splunk.
+app.UseMiddleware<SplunkRequestLoggingMiddleware>();
+
 app.UseAuthorization();
 
 app.MapStaticAssets();
-
-app.UseMiddleware<SplunkRequestLoggingMiddleware>();
 
 app.MapRazorPages()
    .WithStaticAssets();
