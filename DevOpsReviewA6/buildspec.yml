@@ -8,6 +8,7 @@ phases:
   build:
     commands:
       - dotnet restore DevOpsReviewA6/DevOpsReviewA6.csproj
+      - dotnet test NickCervantesTest/NickCervantesTest.csproj
       - dotnet publish DevOpsReviewA6/DevOpsReviewA6.csproj --configuration Release --output ./publish
 
 artifacts:
